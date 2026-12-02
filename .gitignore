@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+# Build output of non-Python days
+build/
+target/
+dist-newstyle/
+# Puzzle inputs from 2024 on: the AoC author asks that they not be
+# republished. aocd caches them in ~/.config/aocd and refetches for free.
+/20[2-9][0-9]/day*/input.txt
+/20[2-9][0-9]/day*/input/
