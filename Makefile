@@ -1,13 +1,13 @@
 # Advent of Code, Python. Run from this directory. D = day, Y = year (default 2026).
 #   make day D=3              create 2026/day03/solution.py, fetch the input
+#                             (again: keeps solution.py, re-fetches an empty input.txt)
 #   make run D=3              run it (examples first, then your input)
-#   make input D=3            (re)fetch the input
 #   make submit D=3 P=a A=42  submit 42 as part a (b = part 2)
 Y ?= 2026
 DD = $(shell printf %02d $(D))
 LIB = ../../labs/aoc-lib
 
-.PHONY: setup day run input submit check-d
+.PHONY: setup day run submit check-d
 setup:
 	uv sync
 
@@ -19,10 +19,6 @@ day: check-d setup
 
 run: check-d
 	cd $(Y)/day$(DD) && uv run python solution.py
-
-input: check-d
-	uv run aocd $(D) $(Y) > $(Y)/day$(DD)/input.txt
-	@wc -l $(Y)/day$(DD)/input.txt
 
 submit: check-d
 	@test -n "$(P)" -a -n "$(A)" || { echo "make submit D=3 P=a A=42"; exit 1; }
