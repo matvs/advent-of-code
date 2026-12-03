@@ -43,8 +43,11 @@ version = "1.1.0"
 source = { editable = "../../labs/aoc-lib/python" }
 
 [package.metadata]
-requires-dist = [{ name = "pytest", marker = "extra == 'test'", specifier = ">=8" }]
-provides-extras = ["test"]
+requires-dist = [
+    { name = "advent-of-code-data", marker = "extra == 'aocd'", specifier = ">=2.1" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
+]
+provides-extras = ["test", "aocd"]
 
 [[package]]
 name = "aocd-example-parser"
