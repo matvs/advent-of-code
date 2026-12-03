@@ -13,9 +13,15 @@ dependencies = [
 
 [tool.uv]
 package = false
+# Editable installs as a plain path entry (.pth), not setuptools' default import
+# hook: basedpyright and other static tools cannot follow the hook, so "aoc" would
+# show as unresolved in the editor although Python imports it fine.
+config-settings = { editable_mode = "compat" }
 
 [tool.uv.sources]
 aoc = { path = "../../labs/aoc-lib/python", editable = true }
 
 [tool.basedpyright]
 typeCheckingMode = "standard"
+# The day template starts with `from aoc import *` on purpose (aoc exports __all__).
+reportWildcardImportFromLibrary = false
