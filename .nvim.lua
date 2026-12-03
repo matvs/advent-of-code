@@ -23,7 +23,9 @@ overseer.register_template({
   params = function()
     local day = vim.api.nvim_buf_get_name(0):match('/day(%d+)/')
     return {
-      target = { type = 'enum', choices = { 'run', 'day', 'submit' }, default = 'run', order = 1 },
+      -- No default on purpose: overseer opens the form only when a required param has no
+      -- value, so this one empty field is what makes <leader>rm ask (D and Y come prefilled).
+      target = { type = 'enum', choices = { 'run', 'day', 'submit' }, order = 1 },
       D = { type = 'integer', desc = 'day', default = tonumber(day) or tonumber(os.date('%d')), order = 2 },
       Y = { type = 'integer', desc = 'year', default = tonumber(os.date('%Y')), order = 3 },
       P = { type = 'enum', desc = 'part (submit)', choices = { 'a', 'b' }, optional = true, order = 4 },
